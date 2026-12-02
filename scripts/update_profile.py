@@ -35,9 +35,7 @@ def fetch_data(config, token):
     query = """
     query($login: String!) {
       user(login: $login) {
-        contributionsCollection {
-          contributionCalendar { totalContributions }
-        }
+        createdAt
         repositories(first: 100, privacy: PUBLIC, ownerAffiliations: OWNER,
           orderBy: {field: PUSHED_AT, direction: DESC}) {
           nodes {
@@ -48,24 +46,76 @@ def fetch_data(config, token):
       }
     }
     """
-    result = api('graphql', token, {'query': query, 'variables': {'login': config['username']}})
+
+    result = api('graphql', token, {
+        'query': query,
+        'variables': {'login': config['username']}
+    })
+
     if result.get('errors'):
         raise RuntimeError('GitHub query failed: ' + json.dumps(result['errors']))
+
     user = result['data']['user']
     if not user:
         raise RuntimeError('GitHub user not found')
+
+    now = datetime.now(timezone.utc)
+    start_year = int(user['createdAt'][:4])
+    total_contributions = 0
+
+    contribution_query = """
+    query($login: String!, $from: DateTime!, $to: DateTime!) {
+      user(login: $login) {
+        contributionsCollection(from: $from, to: $to) {
+          contributionCalendar {
+            totalContributions
+          }
+        }
+      }
+    }
+    """
+
+    for year in range(start_year, now.year + 1):
+        start = datetime(year, 1, 1, tzinfo=timezone.utc)
+
+        end = min(
+            datetime(year, 12, 31, 23, 59, 59, tzinfo=timezone.utc),
+            now
+        )
+
+        response = api('graphql', token, {
+            'query': contribution_query,
+            'variables': {
+                'login': config['username'],
+                'from': start.isoformat(),
+                'to': end.isoformat()
+            }
+        })
+
+        if response.get('errors'):
+            raise RuntimeError(
+                'GitHub contribution query failed: '
+                + json.dumps(response['errors'])
+            )
+
+        collection = response['data']['user']['contributionsCollection']
+        total_contributions += collection['contributionCalendar']['totalContributions']
+
     projects = [
         repo for repo in user['repositories']['nodes']
         if repo['name'] in config['projects']
         and not repo['isFork'] and not repo['isArchived'] and not repo['isEmpty']
     ]
+
     if not projects:
         raise RuntimeError('No public selected projects found')
+
     latest = max(projects, key=lambda repo: repo['pushedAt'] or '')
+
     return {
-        'contributions': user['contributionsCollection']['contributionCalendar']['totalContributions'],
+        'contributions': total_contributions,
         'latest': latest,
-        'updated': datetime.now(timezone.utc).strftime('%d %b %Y · %H:%M UTC'),
+        'updated': now.strftime('%d %b %Y · %H:%M UTC'),
     }
 
 
@@ -103,7 +153,7 @@ def render(config, data, icons):
     box(509, 151, 447, 125)
     label(66, 181, 'TOTAL CONTRIBUTIONS')
     text(66, 226, format(data['contributions'], ','), 36, '#3889ff', 700)
-    text(66, 253, 'Past 12 months · Public GitHub activity', 12, '#858585')
+    text(66, 253, 'All time · Public GitHub activity', 12, '#858585')
     label(531, 181, 'LATEST WORK')
     latest = data['latest']
     display_name = latest['name']

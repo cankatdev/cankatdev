@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="842" viewBox="0 0 1000 842" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="798" viewBox="0 0 1000 798" role="img" aria-labelledby="title desc">
 <title id="title">cankatdev GitHub profile</title>
 <desc id="desc">Automatically refreshed public GitHub contributions, latest selected project, technology stack and education.</desc>
-<rect x="1" y="1" width="998" height="840" rx="20" fill="#090909" stroke="#292929"/>
+<rect x="1" y="1" width="998" height="796" rx="20" fill="#090909" stroke="#292929"/>
 <circle cx="80" cy="82" r="35" fill="#141a24" stroke="#3889ff" stroke-width="2"/>
 <text x="58" y="91" fill="#83b6ff" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" letter-spacing="0">&lt;/&gt;</text>
 <text x="136" y="79" fill="#efefef" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="700" letter-spacing="0">cankatdev</text>
@@ -68,7 +68,4 @@
 <text x="531" y="679" fill="#9b9b9b" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.3">ALSO BUILT</text>
 <text x="531" y="709" fill="#efefef" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="0">IT Support Portal</text>
 <text x="531" y="736" fill="#aaaaaa" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" letter-spacing="0">Power Apps · Dataverse · Power Automate</text>
-<path d="M44 776 H956" stroke="#252525"/>
-<text x="44" y="808" fill="#858585" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" letter-spacing="0">Computer Science BSc at ELTE</text>
-<text x="570" y="808" fill="#737373" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" letter-spacing="0">GitHub sync · 02 Dec 2026 · 23:53 UTC</text>
 </svg>

@@ -152,7 +152,7 @@ def render(config, data, icons):
     box(44, 151, 443, 125)
     box(509, 151, 447, 125)
     label(66, 181, 'TOTAL CONTRIBUTIONS')
-    text(66, 226, format(data['contributions'], ','), 36, '#3889ff', 700)
+    text(66, 251, format(data['contributions'], ','), 56, '#3889ff', 700)
     label(531, 181, 'LATEST WORK')
     latest = data['latest']
     display_name = latest['name']

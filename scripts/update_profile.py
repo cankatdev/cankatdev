@@ -120,7 +120,7 @@ def fetch_data(config, token):
 
 
 def render(config, data, icons):
-    parts = ['''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="842" viewBox="0 0 1000 842" role="img" aria-labelledby="title desc">
+    parts = ['''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="798" viewBox="0 0 1000 798" role="img" aria-labelledby="title desc">
 <title id="title">cankatdev GitHub profile</title>
 <desc id="desc">Automatically refreshed public GitHub contributions, latest selected project, technology stack and education.</desc>''']
 
@@ -143,7 +143,7 @@ def render(config, data, icons):
             root.set('fill', color)
         parts.append(ET.tostring(root, encoding='unicode'))
 
-    box(1, 1, 998, 840, '#090909', '#292929', 20)
+    box(1, 1, 998, 796, '#090909', '#292929', 20)
     parts.append('<circle cx="80" cy="82" r="35" fill="#141a24" stroke="#3889ff" stroke-width="2"/>')
     text(58, 91, '</>', 25, '#83b6ff', 700)
     text(136, 79, config['username'], 33, weight=700)
@@ -197,9 +197,7 @@ def render(config, data, icons):
     text(531, 709, 'IT Support Portal', 22, weight=700)
     text(531, 736, 'Power Apps · Dataverse · Power Automate', 14, '#aaaaaa')
 
-    parts.append('<path d="M44 776 H956" stroke="#252525"/>')
-    text(44, 808, config['subtitle'], 12, '#858585')
-    text(570, 808, 'GitHub sync · ' + data['updated'], 11, '#737373')
+    
     parts.append('</svg>')
     svg = '\n'.join(parts) + '\n'
     ET.fromstring(svg)

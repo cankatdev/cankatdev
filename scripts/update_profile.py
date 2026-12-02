@@ -153,7 +153,6 @@ def render(config, data, icons):
     box(509, 151, 447, 125)
     label(66, 181, 'TOTAL CONTRIBUTIONS')
     text(66, 226, format(data['contributions'], ','), 36, '#3889ff', 700)
-    text(66, 253, 'All time · Public GitHub activity', 12, '#858585')
     label(531, 181, 'LATEST WORK')
     latest = data['latest']
     display_name = latest['name']
